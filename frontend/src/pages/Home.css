@@ -1,0 +1,378 @@
+
+/* HOME PAGE */
+
+.fashion-home {
+  width: 100%;
+  color: #171717;
+  overflow: hidden;
+}
+
+/* HERO */
+
+.fashion-hero {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  padding: 70px 9%;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.72),
+      rgba(0, 0, 0, 0.12)
+    ),
+    url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1800')
+    center/cover;
+  color: white;
+}
+
+.fashion-hero-content {
+  max-width: 650px;
+}
+
+.home-eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #a27a43;
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+
+.fashion-hero h1 {
+  font-size: clamp(45px, 7vw, 85px);
+  line-height: 1.05;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.fashion-hero-content > p:not(.home-eyebrow) {
+  max-width: 480px;
+  line-height: 1.9;
+  font-size: 15px;
+  margin-bottom: 35px;
+}
+
+.fashion-button {
+  display: inline-block;
+  padding: 17px 30px;
+  background: #a27a43;
+  color: white;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  transition: 0.3s;
+}
+
+.fashion-button:hover {
+  background: #171717;
+}
+
+/* SEASON INTRO */
+
+.season-intro {
+  padding: 85px 7% 35px;
+  text-align: center;
+}
+
+.season-intro h2 {
+  font-size: 42px;
+  margin-bottom: 18px;
+}
+
+.season-intro > p:last-child {
+  color: #777;
+  line-height: 1.8;
+}
+
+/* SEASON SECTIONS */
+
+.season-section {
+  padding: 65px 7%;
+}
+
+.summer-season {
+  background: #faf8f4;
+}
+
+.winter-season {
+  background: #ffffff;
+}
+
+.season-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+.season-heading h2 {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.season-heading p:not(.home-eyebrow) {
+  color: #777;
+  line-height: 1.8;
+}
+
+.season-shop-link {
+  color: #171717;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 1px;
+  border-bottom: 1px solid #a27a43;
+  padding-bottom: 8px;
+  white-space: nowrap;
+}
+
+/* CATEGORY CARDS */
+
+.season-category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.season-category-card {
+  position: relative;
+  display: block;
+  height: 380px;
+  overflow: hidden;
+  text-decoration: none;
+  background: #eee;
+}
+
+.season-category-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.season-category-card:hover img {
+  transform: scale(1.07);
+}
+
+.season-category-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  padding: 30px;
+  color: white;
+  background: linear-gradient(
+    transparent 35%,
+    rgba(0, 0, 0, 0.65)
+  );
+}
+
+.season-category-overlay h3 {
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+
+.season-category-overlay span {
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+/* NEW ARRIVALS BANNER */
+
+.new-arrivals-banner {
+  min-height: 430px;
+  display: flex;
+  align-items: center;
+  padding: 70px 9%;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.65),
+      rgba(0, 0, 0, 0.08)
+    ),
+    url('https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?w=1600')
+    center/cover;
+  color: white;
+}
+
+.new-arrivals-banner h2 {
+  font-size: 48px;
+  max-width: 600px;
+  margin-bottom: 20px;
+}
+
+.new-arrivals-banner p:not(.home-eyebrow) {
+  max-width: 500px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+/* SALE & OFFERS */
+
+.offers-section {
+  padding: 85px 7%;
+  background: #f8f6f2;
+}
+
+.offers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.offer-card {
+  min-height: 290px;
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  background: white;
+}
+
+.offer-1 {
+  background: #f0e5d6;
+}
+
+.offer-2 {
+  background: #e9e9e5;
+}
+
+.offer-3 {
+  background: #e7e1d9;
+}
+
+.offer-card h3 {
+  font-size: 28px;
+  margin-bottom: 18px;
+}
+
+.offer-card > p:not(.home-eyebrow) {
+  color: #666;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.offer-link {
+  color: #171717;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 1px;
+  border-bottom: 1px solid #a27a43;
+  padding-bottom: 7px;
+}
+
+/* BRAND BANNER */
+
+.brand-banner {
+  padding: 100px 20px;
+  text-align: center;
+  background: #171717;
+  color: white;
+}
+
+.brand-banner h2 {
+  font-size: 45px;
+  margin-bottom: 20px;
+}
+
+.brand-banner > p:not(.home-eyebrow) {
+  max-width: 600px;
+  margin: 0 auto 30px;
+  color: #c4c4c4;
+  line-height: 1.8;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .season-category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .season-category-card {
+    height: 340px;
+  }
+
+  .offers-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .fashion-hero {
+    min-height: 480px;
+    padding: 45px 7%;
+  }
+
+  .fashion-hero h1 {
+    font-size: 48px;
+  }
+
+  .season-intro {
+    padding: 60px 5% 25px;
+  }
+
+  .season-intro h2 {
+    font-size: 32px;
+  }
+
+  .season-section {
+    padding: 50px 5%;
+  }
+
+  .season-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .season-heading h2 {
+    font-size: 30px;
+  }
+
+  .season-category-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .season-category-card {
+    height: 230px;
+  }
+
+  .season-category-overlay {
+    padding: 15px;
+  }
+
+  .season-category-overlay h3 {
+    font-size: 17px;
+  }
+
+  .season-category-overlay span {
+    font-size: 10px;
+  }
+
+  .new-arrivals-banner {
+    min-height: 350px;
+    padding: 50px 6%;
+  }
+
+  .new-arrivals-banner h2 {
+    font-size: 34px;
+  }
+
+  .offers-section {
+    padding: 55px 5%;
+  }
+
+  .offer-card {
+    padding: 28px;
+  }
+
+  .brand-banner {
+    padding: 70px 6%;
+  }
+
+  .brand-banner h2 {
+    font-size: 34px;
+  }
+}
