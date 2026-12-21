@@ -1,0 +1,326 @@
+
+/* ================================
+   HIMALAYAN MONAL INTERNATIONAL
+   PREMIUM FASHION NAVBAR
+================================ */
+
+.hmi-promo-bar {
+  width: 100%;
+  background: #201b18;
+  color: #f9f3e9;
+  text-align: center;
+  padding: 10px 15px;
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  font-weight: 400;
+}
+
+.hmi-promo-bar p {
+  margin: 0;
+}
+
+.hmi-promo-divider {
+  color: #c7a56a;
+}
+
+.hmi-navbar {
+  width: 100%;
+  background: #ffffff;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-bottom: 1px solid #eee9e2;
+  box-shadow: 0 4px 18px rgba(30, 25, 20, 0.035);
+}
+
+.hmi-navbar-container {
+  max-width: 1440px;
+  min-height: 92px;
+  margin: 0 auto;
+  padding: 12px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+/* BRAND */
+
+.hmi-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.hmi-brand-logo {
+  width: 62px;
+  height: 62px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.hmi-brand:hover .hmi-brand-logo {
+  transform: scale(1.05);
+}
+
+.hmi-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hmi-brand-name {
+  color: #211b17;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+}
+
+.hmi-brand-subtitle {
+  color: #a17b42;
+  font-size: 10px;
+  letter-spacing: 4px;
+  font-weight: 500;
+}
+
+/* NAVIGATION */
+
+.hmi-nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+}
+
+.hmi-nav-item {
+  position: relative;
+  color: #514942;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  padding: 10px 0;
+  transition: color 0.25s ease;
+}
+
+.hmi-nav-item:hover,
+.hmi-nav-item.active {
+  color: #a17b42;
+}
+
+.hmi-nav-item::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background: #a17b42;
+  bottom: 2px;
+  left: 0;
+  transition: width 0.25s ease;
+}
+
+.hmi-nav-item:hover::after,
+.hmi-nav-item.active::after {
+  width: 100%;
+}
+
+/* NAV ACTIONS */
+
+.hmi-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.hmi-shop-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 20px;
+  background: #211b17;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+.hmi-shop-button:hover {
+  background: #a17b42;
+  transform: translateY(-2px);
+}
+
+.hmi-shopping-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #211b17;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.hmi-shopping-icon:hover {
+  color: #a17b42;
+}
+
+/* MOBILE MENU BUTTON */
+
+.hmi-menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #211b17;
+  cursor: pointer;
+  padding: 5px;
+}
+
+/* TABLET */
+
+@media (max-width: 1100px) {
+  .hmi-navbar-container {
+    padding: 12px 4%;
+    gap: 20px;
+  }
+
+  .hmi-nav-links {
+    gap: 20px;
+  }
+
+  .hmi-brand-name {
+    font-size: 15px;
+  }
+
+  .hmi-shop-button {
+    padding: 12px 15px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 850px) {
+  .hmi-navbar-container {
+    min-height: 78px;
+    padding: 10px 5%;
+  }
+
+  .hmi-brand-logo {
+    width: 50px;
+    height: 50px;
+  }
+
+  .hmi-brand-name {
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+
+  .hmi-brand-subtitle {
+    font-size: 9px;
+    letter-spacing: 3px;
+  }
+
+  .hmi-nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px 5% 20px;
+    border-bottom: 1px solid #eee9e2;
+    box-shadow: 0 10px 20px rgba(30, 25, 20, 0.07);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.25s ease;
+  }
+
+  .hmi-nav-links.hmi-nav-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .hmi-nav-item {
+    padding: 16px 5px;
+    border-bottom: 1px solid #f2eee8;
+    font-size: 14px;
+  }
+
+  .hmi-nav-item::after {
+    display: none;
+  }
+
+  .hmi-nav-item.active {
+    color: #a17b42;
+    font-weight: 700;
+  }
+
+  .hmi-menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hmi-nav-actions {
+    gap: 15px;
+  }
+
+  .hmi-shop-button {
+    padding: 11px 13px;
+    font-size: 11px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+  .hmi-promo-bar {
+    font-size: 9px;
+    letter-spacing: 0.7px;
+    padding: 9px 5px;
+  }
+
+  .hmi-promo-divider {
+    display: none;
+  }
+
+  .hmi-navbar-container {
+    padding: 10px 4%;
+    gap: 8px;
+  }
+
+  .hmi-brand {
+    gap: 7px;
+  }
+
+  .hmi-brand-logo {
+    width: 42px;
+    height: 42px;
+  }
+
+  .hmi-brand-name {
+    font-size: 11px;
+    letter-spacing: 0.6px;
+  }
+
+  .hmi-brand-subtitle {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .hmi-shop-button {
+    display: none;
+  }
+
+  .hmi-nav-actions {
+    gap: 12px;
+  }
+}
