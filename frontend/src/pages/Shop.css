@@ -1,486 +1,736 @@
 
-
 /* =========================================
    HIMALAYAN MONAL INTERNATIONAL
-   PREMIUM SHOP COLLECTION PAGE
+   PREMIUM WOMEN'S SHOP COLLECTION
 ========================================= */
 
-.shop-page {
+.hmi-shop-page {
   width: 100%;
-  background: #ffffff;
-  color: #1c1c1c;
+  background: #fff;
+  color: #211b17;
   font-family: 'Poppins', sans-serif;
   overflow: hidden;
 }
 
+.hmi-shop-page * {
+  box-sizing: border-box;
+}
+
 /* =========================================
-   SHOP HERO SECTION
+   SHOP HERO
 ========================================= */
 
-.shop-hero {
-  min-height: 540px;
+.hmi-shop-hero {
+  min-height: 570px;
   display: flex;
   align-items: center;
   padding: 80px 9%;
   background:
     linear-gradient(
       90deg,
-      rgba(255, 255, 255, 0.96) 0%,
-      rgba(255, 255, 255, 0.78) 45%,
-      rgba(255, 255, 255, 0.05) 100%
+      rgba(250, 247, 242, 0.98) 0%,
+      rgba(250, 247, 242, 0.87) 35%,
+      rgba(250, 247, 242, 0.2) 75%,
+      rgba(250, 247, 242, 0.05) 100%
     ),
     url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1800')
-    center 35% / cover no-repeat;
+    center 40% / cover no-repeat;
 }
 
-.shop-hero-content {
-  max-width: 600px;
+.hmi-shop-hero-content {
+  max-width: 620px;
 }
 
-.shop-eyebrow {
+.hmi-shop-eyebrow {
   display: block;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 4px;
-  color: #8a6a43;
+  color: #9b7747;
   margin-bottom: 24px;
 }
 
-.shop-hero h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(42px, 6vw, 76px);
+.hmi-shop-hero h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(45px, 6vw, 78px);
   line-height: 1.12;
   font-weight: 400;
   margin: 0;
-  color: #171717;
+  color: #211b17;
 }
 
-.shop-hero h1 em {
-  color: #a47b4c;
+.hmi-shop-hero h1 em {
+  color: #a17b42;
   font-style: italic;
 }
 
-.shop-hero-content p {
-  font-size: 15px;
+.hmi-shop-hero-content p {
+  font-size: 14px;
   line-height: 1.9;
-  color: #555;
-  max-width: 450px;
+  color: #5b5149;
+  max-width: 460px;
   margin: 25px 0 32px;
 }
 
-.shop-hero-btn {
+.hmi-shop-hero-btn {
   display: inline-flex;
   align-items: center;
   gap: 15px;
-  padding: 17px 28px;
-  background: #1c1c1c;
-  color: #ffffff;
+  padding: 17px 27px;
+  background: #211b17;
+  color: #fff;
   text-decoration: none;
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 2px;
+  letter-spacing: 1.8px;
   transition: all 0.3s ease;
 }
 
-.shop-hero-btn:hover {
-  background: #a47b4c;
+.hmi-shop-hero-btn:hover {
+  background: #a17b42;
   transform: translateY(-3px);
 }
 
 /* =========================================
-   CATEGORY SECTION
+   SECTION HEADINGS
 ========================================= */
 
-.shop-categories {
-  padding: 90px 8% 45px;
+.hmi-shop-categories {
+  padding: 85px 8% 45px;
   text-align: center;
 }
 
-.shop-section-heading span {
-  color: #a47b4c;
-  font-size: 11px;
+.hmi-shop-section-heading > span,
+.hmi-shop-small-label {
+  color: #a17b42;
+  font-size: 10px;
   font-weight: 600;
   letter-spacing: 3px;
 }
 
-.shop-section-heading h2 {
-  font-family: Georgia, serif;
-  font-size: 42px;
+.hmi-shop-section-heading h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(32px, 4vw, 45px);
   font-weight: 400;
-  margin: 15px 0 35px;
-  color: #202020;
+  margin: 15px 0;
+  color: #211b17;
 }
 
-.shop-category-list {
+.hmi-shop-section-heading p {
+  color: #77716b;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   CATEGORY BUTTONS
+========================================= */
+
+.hmi-shop-category-list {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
   gap: 12px;
+  margin-top: 32px;
 }
 
-.shop-category {
-  border: 1px solid #e5e0da;
-  background: #ffffff;
-  color: #555;
-  padding: 13px 27px;
-  font-size: 12px;
-  letter-spacing: 1px;
+.hmi-shop-category {
+  border: 1px solid #e4ddd4;
+  background: #fff;
+  color: #554d45;
+  padding: 13px 25px;
+  font-size: 11px;
+  letter-spacing: 0.6px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
 }
 
-.shop-category:hover,
-.shop-category.active {
-  background: #1c1c1c;
-  color: #ffffff;
-  border-color: #1c1c1c;
+.hmi-shop-category:hover,
+.hmi-shop-category.active {
+  background: #211b17;
+  color: #fff;
+  border-color: #211b17;
 }
 
 /* =========================================
    COLLECTION SECTION
 ========================================= */
 
-.shop-collection {
-  padding: 40px 8% 100px;
+.hmi-shop-collection {
+  padding: 45px 8% 100px;
+  scroll-margin-top: 100px;
 }
 
-.shop-toolbar {
+.hmi-shop-toolbar {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-end;
+  gap: 25px;
   margin-bottom: 35px;
-  gap: 20px;
 }
 
-.shop-toolbar h2 {
-  font-family: Georgia, serif;
-  font-size: 35px;
+.hmi-shop-toolbar h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(28px, 3vw, 37px);
   font-weight: 400;
-  margin: 0 0 8px;
+  margin: 12px 0;
 }
 
-.shop-toolbar p {
+.hmi-shop-toolbar p {
+  color: #77716b;
   font-size: 12px;
-  color: #777;
   margin: 0;
 }
 
-.shop-sort {
+.hmi-shop-toolbar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* SEARCH */
+
+.hmi-shop-search {
   display: flex;
   align-items: center;
   gap: 10px;
-  border: 1px solid #e5e0da;
-  padding: 10px 15px;
-  color: #555;
+  border: 1px solid #e5ded5;
+  padding: 12px 14px;
+  color: #8c8175;
+  min-width: 210px;
+  background: #fff;
 }
 
-.shop-sort select {
+.hmi-shop-search input {
+  border: none;
+  outline: none;
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  color: #211b17;
+  font-size: 12px;
+}
+
+.hmi-shop-search input::placeholder {
+  color: #9b948d;
+}
+
+/* FILTER BUTTON */
+
+.hmi-filter-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #e5ded5;
+  background: #fff;
+  color: #514942;
+  padding: 12px 15px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.hmi-filter-toggle:hover {
+  border-color: #a17b42;
+  color: #a17b42;
+}
+
+/* SORT */
+
+.hmi-shop-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #e5ded5;
+  padding: 12px 14px;
+  color: #77716b;
+  font-size: 11px;
+}
+
+.hmi-shop-sort select {
   border: none;
   outline: none;
   background: transparent;
-  color: #444;
-  font-size: 12px;
+  color: #211b17;
+  font-size: 11px;
   cursor: pointer;
+}
+
+/* =========================================
+   FILTER PANEL
+========================================= */
+
+.hmi-shop-filter-panel {
+  display: flex;
+  align-items: flex-end;
+  gap: 25px;
+  flex-wrap: wrap;
+  padding: 25px;
+  margin-bottom: 30px;
+  background: #f8f5f0;
+  border: 1px solid #eee6dc;
+}
+
+.hmi-filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hmi-filter-field label {
+  font-size: 11px;
+  color: #6d6258;
+  font-weight: 500;
+}
+
+.hmi-filter-field select {
+  min-width: 180px;
+  padding: 12px 15px;
+  border: 1px solid #e1d8ce;
+  background: #fff;
+  color: #211b17;
+  outline: none;
+  font-size: 12px;
+}
+
+.hmi-reset-filters {
+  border: none;
+  background: #211b17;
+  color: #fff;
+  padding: 13px 20px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.hmi-reset-filters:hover {
+  background: #a17b42;
 }
 
 /* =========================================
    PRODUCT GRID
 ========================================= */
 
-.shop-product-grid {
+.hmi-shop-product-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 35px 25px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 23px;
 }
 
-.shop-product-card {
-  cursor: pointer;
+.hmi-shop-product-card {
+  min-width: 0;
   transition: transform 0.3s ease;
 }
 
-.shop-product-card:hover {
+.hmi-shop-product-card:hover {
   transform: translateY(-5px);
 }
 
-.shop-product-image {
+.hmi-shop-product-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* PRODUCT IMAGE */
+
+.hmi-shop-product-image {
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  background: #f5f2ee;
+  background: #f5f1eb;
 }
 
-.shop-product-image img {
+.hmi-shop-product-image img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
-  transition: transform 0.6s ease;
+  transition: transform 0.65s ease;
 }
 
-.shop-product-card:hover .shop-product-image img {
+.hmi-shop-product-card:hover
+.hmi-shop-product-image img {
   transform: scale(1.06);
 }
 
-/* Product Labels */
+/* PRODUCT TAG */
 
-.shop-product-tag {
+.hmi-shop-product-tag {
   position: absolute;
   top: 15px;
   left: 15px;
-  background: #ffffff;
-  color: #222;
-  padding: 8px 12px;
+  background: #fff;
+  color: #211b17;
+  padding: 8px 11px;
   font-size: 9px;
   font-weight: 600;
   letter-spacing: 1px;
 }
 
-/* Shopping Bag Button */
+/* PRODUCT HOVER VIEW */
 
-.shop-bag-btn {
+.hmi-product-view {
   position: absolute;
   bottom: 15px;
+  left: 15px;
   right: 15px;
-  width: 45px;
-  height: 45px;
-  border: none;
-  background: #ffffff;
-  color: #1c1c1c;
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
+  gap: 10px;
+  padding: 14px;
+  background: rgba(33, 27, 23, 0.92);
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  opacity: 0;
+  transform: translateY(10px);
   transition: all 0.3s ease;
 }
 
-.shop-bag-btn:hover {
-  background: #1c1c1c;
-  color: #ffffff;
+.hmi-shop-product-card:hover .hmi-product-view {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-/* Product Information */
+/* PRODUCT DETAILS */
 
-.shop-product-info {
+.hmi-shop-product-info {
   padding: 18px 2px;
 }
 
-.shop-product-info > span {
-  font-size: 11px;
-  color: #a47b4c;
+.hmi-product-category {
+  display: block;
+  color: #a17b42;
+  font-size: 10px;
   letter-spacing: 1px;
   text-transform: uppercase;
 }
 
-.shop-product-info h3 {
-  font-size: 16px;
+.hmi-shop-product-info h3 {
+  font-size: 14px;
   font-weight: 500;
-  margin: 9px 0;
-  color: #222;
+  line-height: 1.5;
+  margin: 9px 0 12px;
+  color: #211b17;
+  transition: color 0.25s ease;
 }
 
-.shop-product-info p {
-  font-size: 14px;
+.hmi-shop-product-card:hover
+.hmi-shop-product-info h3 {
+  color: #a17b42;
+}
+
+.hmi-product-price {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
   font-weight: 600;
-  color: #333;
-  margin: 0;
+  color: #211b17;
+}
+
+.hmi-product-price del {
+  color: #99918a;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+/* =========================================
+   EMPTY SEARCH RESULT
+========================================= */
+
+.hmi-shop-empty {
+  padding: 75px 20px;
+  text-align: center;
+  background: #f8f5f0;
+}
+
+.hmi-shop-empty h3 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.hmi-shop-empty p {
+  color: #77716b;
+  font-size: 13px;
+}
+
+.hmi-shop-empty button {
+  margin-top: 15px;
+  border: none;
+  background: #211b17;
+  color: #fff;
+  padding: 14px 25px;
+  cursor: pointer;
 }
 
 /* =========================================
    BRAND BANNER
 ========================================= */
 
-.shop-brand-banner {
+.hmi-shop-brand-banner {
   padding: 100px 20px;
   text-align: center;
   background: #f5f1eb;
 }
 
-.shop-brand-banner > span {
-  color: #a47b4c;
-  font-size: 11px;
+.hmi-shop-brand-banner > span {
+  color: #a17b42;
+  font-size: 10px;
   letter-spacing: 3px;
   font-weight: 600;
 }
 
-.shop-brand-banner h2 {
-  font-family: Georgia, serif;
-  font-size: clamp(32px, 5vw, 55px);
+.hmi-shop-brand-banner h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(35px, 5vw, 58px);
   font-weight: 400;
+  line-height: 1.2;
   margin: 20px 0;
-  color: #222;
+  color: #211b17;
 }
 
-.shop-brand-banner h2 em {
-  color: #a47b4c;
+.hmi-shop-brand-banner h2 em {
+  color: #a17b42;
   font-style: italic;
 }
 
-.shop-brand-banner p {
-  color: #666;
-  font-size: 14px;
+.hmi-shop-brand-banner p {
+  color: #6f665d;
+  font-size: 13px;
+  line-height: 1.8;
   margin-bottom: 30px;
 }
 
-.shop-brand-banner a {
-  display: inline-block;
+.hmi-shop-brand-banner a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   text-decoration: none;
-  background: #1c1c1c;
-  color: #ffffff;
-  padding: 16px 32px;
-  font-size: 11px;
-  letter-spacing: 2px;
+  background: #211b17;
+  color: #fff;
+  padding: 16px 27px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
   transition: all 0.3s ease;
 }
 
-.shop-brand-banner a:hover {
-  background: #a47b4c;
+.hmi-shop-brand-banner a:hover {
+  background: #a17b42;
+  transform: translateY(-3px);
 }
 
 /* =========================================
    TABLET RESPONSIVE
 ========================================= */
 
-@media (max-width: 1024px) {
-  .shop-hero {
-    min-height: 450px;
-    padding: 70px 7%;
-  }
-
-  .shop-categories,
-  .shop-collection {
+@media (max-width: 1100px) {
+  .hmi-shop-collection {
     padding-left: 6%;
     padding-right: 6%;
   }
 
-  .shop-product-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 30px 20px;
-  }
-}
-
-/* =========================================
-   MOBILE RESPONSIVE
-========================================= */
-
-@media (max-width: 600px) {
-  .shop-hero {
-    min-height: 460px;
-    padding: 55px 7%;
-    background-position: 60% center;
+  .hmi-shop-product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 35px 20px;
   }
 
-  .shop-hero h1 {
-    font-size: 43px;
-  }
-
-  .shop-eyebrow {
-    font-size: 10px;
-    letter-spacing: 2px;
-  }
-
-  .shop-hero-content p {
-    font-size: 13px;
-  }
-
-  .shop-hero-btn {
-    padding: 15px 20px;
-    font-size: 10px;
-  }
-
-  .shop-categories {
-    padding: 60px 5% 30px;
-  }
-
-  .shop-section-heading h2 {
-    font-size: 32px;
-  }
-
-  .shop-category-list {
-    gap: 8px;
-  }
-
-  .shop-category {
-    padding: 11px 16px;
-    font-size: 11px;
-  }
-
-  .shop-collection {
-    padding: 35px 5% 65px;
-  }
-
-  .shop-toolbar {
+  .hmi-shop-toolbar {
     align-items: flex-start;
     flex-direction: column;
   }
 
-  .shop-toolbar h2 {
-    font-size: 30px;
-  }
-
-  .shop-product-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 25px 12px;
-  }
-
-  .shop-product-tag {
-    top: 8px;
-    left: 8px;
-    padding: 6px 8px;
-    font-size: 8px;
-  }
-
-  .shop-bag-btn {
-    width: 35px;
-    height: 35px;
-    right: 8px;
-    bottom: 8px;
-  }
-
-  .shop-product-info {
-    padding: 12px 1px;
-  }
-
-  .shop-product-info h3 {
-    font-size: 13px;
-  }
-
-  .shop-product-info p {
-    font-size: 12px;
-  }
-
-  .shop-brand-banner {
-    padding: 70px 20px;
-  }
-
-  .shop-brand-banner h2 {
-    font-size: 33px;
-  }
-
-  .shop-brand-banner p {
-    font-size: 12px;
-    line-height: 1.8;
+  .hmi-shop-toolbar-actions {
+    width: 100%;
   }
 }
 
 /* =========================================
-   SMALL MOBILE
+   SMALL TABLET
 ========================================= */
 
-@media (max-width: 380px) {
-  .shop-hero h1 {
-    font-size: 36px;
+@media (max-width: 800px) {
+  .hmi-shop-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 18px;
   }
 
-  .shop-product-grid {
-    gap: 20px 10px;
+  .hmi-shop-hero {
+    min-height: 480px;
+    padding: 65px 7%;
   }
 
-  .shop-product-info h3 {
+  .hmi-shop-categories {
+    padding: 65px 5% 35px;
+  }
+
+  .hmi-shop-collection {
+    padding: 35px 5% 70px;
+  }
+
+  .hmi-shop-filter-panel {
+    gap: 20px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 550px) {
+  .hmi-shop-hero {
+    min-height: 440px;
+    padding: 55px 6%;
+    background-position: 60% center;
+  }
+
+  .hmi-shop-eyebrow {
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .hmi-shop-hero h1 {
+    font-size: 43px;
+  }
+
+  .hmi-shop-hero-content p {
+    font-size: 12px;
+    line-height: 1.8;
+    max-width: 330px;
+  }
+
+  .hmi-shop-hero-btn {
+    padding: 15px 20px;
+    font-size: 9px;
+  }
+
+  .hmi-shop-section-heading h2 {
+    font-size: 32px;
+  }
+
+  .hmi-shop-section-heading p {
     font-size: 12px;
   }
 
-  .shop-category {
-    padding: 10px 12px;
+  .hmi-shop-category-list {
+    gap: 8px;
+  }
+
+  .hmi-shop-category {
+    padding: 11px 15px;
+    font-size: 10px;
+  }
+
+  .hmi-shop-toolbar h2 {
+    font-size: 29px;
+  }
+
+  .hmi-shop-toolbar-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .hmi-shop-search {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .hmi-filter-toggle,
+  .hmi-shop-sort {
+    justify-content: center;
+    min-width: 0;
+    padding: 11px 8px;
+  }
+
+  .hmi-shop-sort select {
+    max-width: 120px;
+  }
+
+  .hmi-shop-filter-panel {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 20px;
+  }
+
+  .hmi-filter-field select {
+    width: 100%;
+  }
+
+  .hmi-shop-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px 12px;
+  }
+
+  .hmi-shop-product-tag {
+    top: 8px;
+    left: 8px;
+    padding: 6px 8px;
+    font-size: 7px;
+    letter-spacing: 0.5px;
+  }
+
+  .hmi-product-view {
+    display: none;
+  }
+
+  .hmi-shop-product-info {
+    padding: 12px 1px;
+  }
+
+  .hmi-product-category {
+    font-size: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .hmi-shop-product-info h3 {
+    font-size: 12px;
+    margin: 7px 0 10px;
+  }
+
+  .hmi-product-price {
+    font-size: 11px;
+    gap: 6px;
+  }
+
+  .hmi-product-price del {
+    font-size: 9px;
+  }
+
+  .hmi-shop-brand-banner {
+    padding: 70px 20px;
+  }
+
+  .hmi-shop-brand-banner h2 {
+    font-size: 35px;
+  }
+
+  .hmi-shop-brand-banner p {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   VERY SMALL MOBILE
+========================================= */
+
+@media (max-width: 360px) {
+  .hmi-shop-hero h1 {
+    font-size: 36px;
+  }
+
+  .hmi-shop-product-grid {
+    gap: 22px 10px;
+  }
+
+  .hmi-shop-product-info h3 {
+    font-size: 11px;
   }
 }
