@@ -1,144 +1,286 @@
 
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Search, SlidersHorizontal, ArrowRight } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import {
+  Search,
+  SlidersHorizontal,
+  ArrowRight,
+  X,
+  Sparkles,
+} from 'lucide-react';
 import './Shop.css';
 
 const products = [
   {
     id: 1,
-    name: 'Elegant Beige Winter Coat',
-    category: 'Outerwear',
-    season: 'Winter',
-    price: 5500,
-    oldPrice: 6500,
-    tag: 'BEST SELLER',
+    name: 'Elegant Pink Top',
+    category: 'Tops',
+    season: 'Summer',
+    price: 1800,
+    oldPrice: 2200,
+    newArrival: true,
+    sale: true,
     image:
-      'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=800',
+      'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700',
   },
   {
     id: 2,
-    name: 'Classic Chic Blazer',
-    category: 'Outerwear',
-    season: 'Winter',
-    price: 4200,
-    oldPrice: null,
-    tag: 'NEW ARRIVAL',
+    name: 'Classic Striped Top',
+    category: 'T-Shirts',
+    season: 'Summer',
+    price: 2200,
+    oldPrice: 2600,
+    newArrival: true,
+    sale: false,
     image:
-      'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800',
+      'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=700',
   },
   {
     id: 3,
-    name: 'Elegant Summer Dress',
+    name: 'Elegant White Dress',
     category: 'Dresses',
     season: 'Summer',
-    price: 3500,
-    oldPrice: 4200,
-    tag: 'SALE',
+    price: 2500,
+    oldPrice: 3000,
+    newArrival: true,
+    sale: true,
     image:
-      'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800',
+      'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=700',
   },
   {
     id: 4,
-    name: 'Premium Casual Outfit',
+    name: 'Pink Casual Blouse',
     category: 'Tops',
     season: 'Summer',
-    price: 2800,
-    oldPrice: null,
-    tag: 'NEW ARRIVAL',
+    price: 1900,
+    oldPrice: 2400,
+    newArrival: true,
+    sale: false,
     image:
-      'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=800',
+      'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=700',
   },
   {
     id: 5,
-    name: 'Soft Luxury Knitwear',
-    category: 'Knitwear',
-    season: 'Winter',
-    price: 3200,
-    oldPrice: null,
-    tag: 'POPULAR',
+    name: 'Blue Summer Dress',
+    category: 'Dresses',
+    season: 'Summer',
+    price: 2800,
+    oldPrice: 3500,
+    newArrival: true,
+    sale: true,
     image:
-      'https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=800',
+      'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=700',
   },
   {
     id: 6,
-    name: 'Modern Everyday Fashion',
+    name: 'Summer Fashion Top',
     category: 'Tops',
     season: 'Summer',
-    price: 2400,
-    oldPrice: null,
-    tag: 'NEW ARRIVAL',
+    price: 2100,
+    oldPrice: 2500,
+    newArrival: true,
+    sale: false,
     image:
-      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800',
+      'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=700',
   },
   {
     id: 7,
-    name: 'Premium Ladies Jacket',
-    category: 'Outerwear',
+    name: 'Elegant Winter Sweater',
+    category: 'Cardigans',
     season: 'Winter',
-    price: 4800,
-    oldPrice: 5600,
-    tag: 'SALE',
+    price: 2800,
+    oldPrice: 3400,
+    newArrival: true,
+    sale: true,
     image:
-      'https://images.unsplash.com/photo-1548624149-f2b9b6e4a6dc?w=800',
+      'https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=700',
   },
   {
     id: 8,
-    name: 'Chic Summer Collection',
-    category: 'Dresses',
-    season: 'Summer',
-    price: 3900,
-    oldPrice: null,
-    tag: 'POPULAR',
+    name: 'Classic Winter Outfit',
+    category: 'Winter T-Shirts',
+    season: 'Winter',
+    price: 3200,
+    oldPrice: 3800,
+    newArrival: true,
+    sale: false,
     image:
-      'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=800',
+      'https://images.unsplash.com/photo-1548624313-0396c75e4e7e?w=700',
+  },
+  {
+    id: 9,
+    name: 'Elegant Winter Coat',
+    category: 'Coats',
+    season: 'Winter',
+    price: 4500,
+    oldPrice: 5200,
+    newArrival: true,
+    sale: true,
+    image:
+      'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=700',
+  },
+  {
+    id: 10,
+    name: 'Stylish Winter Jacket',
+    category: 'Jackets',
+    season: 'Winter',
+    price: 3800,
+    oldPrice: 4500,
+    newArrival: true,
+    sale: false,
+    image:
+      'https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=700',
+  },
+  {
+    id: 11,
+    name: 'Warm Winter Fashion',
+    category: 'Cardigans',
+    season: 'Winter',
+    price: 3000,
+    oldPrice: 3600,
+    newArrival: false,
+    sale: true,
+    image:
+      'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700',
+  },
+  {
+    id: 12,
+    name: 'Winter Casual Style',
+    category: 'Hoodies',
+    season: 'Winter',
+    price: 2600,
+    oldPrice: 3200,
+    newArrival: false,
+    sale: false,
+    image:
+      'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=700',
+  },
+  {
+    id: 13,
+    name: 'Summer Everyday Pants',
+    category: 'Pants',
+    season: 'Summer',
+    price: 2400,
+    oldPrice: 2900,
+    newArrival: false,
+    sale: true,
+    image:
+      'https://images.unsplash.com/photo-1506629905607-d9d7b2f7b2a8?w=700',
+  },
+  {
+    id: 14,
+    name: 'Elegant Summer Skirt',
+    category: 'Skirts',
+    season: 'Summer',
+    price: 2300,
+    oldPrice: 2800,
+    newArrival: false,
+    sale: true,
+    image:
+      'https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=700',
+  },
+  {
+    id: 15,
+    name: 'Summer Co-ord Set',
+    category: 'Co-ord Sets',
+    season: 'Summer',
+    price: 3200,
+    oldPrice: 3900,
+    newArrival: false,
+    sale: false,
+    image:
+      'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=700',
+  },
+  {
+    id: 16,
+    name: 'Winter Casual Pants',
+    category: 'Pants',
+    season: 'Winter',
+    price: 2900,
+    oldPrice: 3500,
+    newArrival: false,
+    sale: true,
+    image:
+      'https://images.unsplash.com/photo-1506629905607-d9d7b2f7b2a8?w=700',
   },
 ];
 
-const categories = [
-  'All Collection',
-  'Dresses',
+const summerCategories = [
+  'T-Shirts',
   'Tops',
-  'Outerwear',
-  'Knitwear',
+  'Pants',
+  'Dresses',
+  'Skirts',
+  'Co-ord Sets',
+];
+
+const winterCategories = [
+  'Cardigans',
+  'Winter T-Shirts',
+  'Pants',
+  'Jackets',
+  'Coats',
+  'Hoodies',
 ];
 
 function Shop() {
-  const [category, setCategory] = useState('All Collection');
-  const [season, setSeason] = useState('All Seasons');
+  const [searchParams, setSearchParams] = useSearchParams();
+
+  const initialSeason = searchParams.get('season') || 'All';
+  const initialCategory = searchParams.get('category') || 'All';
+  const initialNewArrival = searchParams.get('newArrival') === 'true';
+  const initialSale = searchParams.get('sale') === 'true';
+  const initialProduct = searchParams.get('product');
+
+  const [season, setSeason] = useState(initialSeason);
+  const [category, setCategory] = useState(initialCategory);
+  const [newArrival, setNewArrival] = useState(initialNewArrival);
+  const [saleOnly, setSaleOnly] = useState(initialSale);
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState('featured');
-  const [maxPrice, setMaxPrice] = useState('10000');
-  const [showFilters, setShowFilters] = useState(false);
+
+  const categories =
+    season === 'Winter'
+      ? winterCategories
+      : season === 'Summer'
+        ? summerCategories
+        : [...new Set([...summerCategories, ...winterCategories])];
 
   const filteredProducts = useMemo(() => {
     let result = [...products];
 
-    if (category !== 'All Collection') {
+    if (initialProduct) {
       result = result.filter(
-        (product) => product.category === category
+        (product) => product.id === Number(initialProduct)
       );
     }
 
-    if (season !== 'All Seasons') {
-      result = result.filter(
-        (product) => product.season === season
-      );
+    if (season !== 'All') {
+      result = result.filter((product) => product.season === season);
+    }
+
+    if (category !== 'All') {
+      result = result.filter((product) => product.category === category);
+    }
+
+    if (newArrival) {
+      result = result.filter((product) => product.newArrival);
+    }
+
+    if (saleOnly) {
+      result = result.filter((product) => product.sale);
     }
 
     if (search.trim()) {
-      const searchTerm = search.toLowerCase();
+      const searchText = search.toLowerCase();
 
       result = result.filter(
         (product) =>
-          product.name.toLowerCase().includes(searchTerm) ||
-          product.category.toLowerCase().includes(searchTerm)
+          product.name.toLowerCase().includes(searchText) ||
+          product.category.toLowerCase().includes(searchText) ||
+          product.season.toLowerCase().includes(searchText)
       );
     }
-
-    result = result.filter(
-      (product) => product.price <= Number(maxPrice)
-    );
 
     if (sort === 'price-low') {
       result.sort((a, b) => a.price - b.price);
@@ -148,69 +290,139 @@ function Shop() {
       result.sort((a, b) => b.price - a.price);
     }
 
-    if (sort === 'newest') {
-      result.sort((a, b) => b.id - a.id);
+    if (sort === 'name') {
+      result.sort((a, b) => a.name.localeCompare(b.name));
     }
 
     return result;
-  }, [category, season, search, sort, maxPrice]);
+  }, [season, category, newArrival, saleOnly, search, sort, initialProduct]);
 
-  const resetFilters = () => {
-    setCategory('All Collection');
-    setSeason('All Seasons');
+  function updateFilters(nextSeason, nextCategory, nextNewArrival, nextSale) {
+    setSeason(nextSeason);
+    setCategory(nextCategory);
+    setNewArrival(nextNewArrival);
+    setSaleOnly(nextSale);
+
+    const params = new URLSearchParams();
+
+    if (nextSeason !== 'All') params.set('season', nextSeason);
+    if (nextCategory !== 'All') params.set('category', nextCategory);
+    if (nextNewArrival) params.set('newArrival', 'true');
+    if (nextSale) params.set('sale', 'true');
+
+    setSearchParams(params);
+  }
+
+  function clearFilters() {
+    setSeason('All');
+    setCategory('All');
+    setNewArrival(false);
+    setSaleOnly(false);
     setSearch('');
     setSort('featured');
-    setMaxPrice('10000');
-  };
+    setSearchParams({});
+  }
 
   return (
-    <main className="hmi-shop-page">
+    <main className="monal-shop">
 
       {/* SHOP HERO */}
-      <section className="hmi-shop-hero">
-        <div className="hmi-shop-hero-content">
-          <span className="hmi-shop-eyebrow">
-            HIMALAYAN MONAL INTERNATIONAL
-          </span>
 
+      <section className="shop-hero">
+        <div className="shop-hero-image">
+          <img
+            src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1600"
+            alt="Himalayan Monal women's fashion collection"
+          />
+        </div>
+
+        <div className="shop-hero-content">
+          <p className="home-eyebrow">HIMALAYAN MONAL INTERNATIONAL</p>
           <h1>
-            Discover Your
+            Find Your
             <br />
-            <em>Style. Your Story.</em>
+            Perfect Style.
           </h1>
-
           <p>
-            Explore elegant women’s fashion for every season,
-            every occasion, and every beautiful moment.
+            Discover beautiful women's fashion for every season,
+            every occasion and every version of you.
           </p>
 
-          <a href="#hmi-collection" className="hmi-shop-hero-btn">
-            EXPLORE COLLECTION
-            <ArrowRight size={17} />
-          </a>
+          <Link to="/shop" className="fashion-button">
+            EXPLORE COLLECTION <ArrowRight size={17} />
+          </Link>
         </div>
       </section>
 
-      {/* CATEGORY SECTION */}
-      <section className="hmi-shop-categories">
-        <div className="hmi-shop-section-heading">
-          <span>FIND YOUR FAVOURITE</span>
-          <h2>Shop By Collection</h2>
-          <p>
-            Timeless pieces and fresh styles made for your wardrobe.
-          </p>
+      {/* COLLECTION INTRO */}
+
+      <section className="shop-intro">
+        <p className="home-eyebrow">OUR FASHION COLLECTIONS</p>
+        <h2>Shop Your Style</h2>
+        <p>
+          From fresh summer looks to cosy winter essentials,
+          discover styles made to feel beautiful and comfortable.
+        </p>
+      </section>
+
+      {/* SEASON FILTERS */}
+
+      <section className="shop-season-cards">
+        <button
+          className={`shop-season-card summer-card ${
+            season === 'Summer' ? 'selected' : ''
+          }`}
+          onClick={() => updateFilters('Summer', 'All', false, false)}
+        >
+          <span>LIGHT & EFFORTLESS</span>
+          <h2>Summer Collection</h2>
+          <p>Fresh styles for sunny days and special moments.</p>
+          <strong>SHOP SUMMER <ArrowRight size={16} /></strong>
+        </button>
+
+        <button
+          className={`shop-season-card winter-card ${
+            season === 'Winter' ? 'selected' : ''
+          }`}
+          onClick={() => updateFilters('Winter', 'All', false, false)}
+        >
+          <span>WARM & TIMELESS</span>
+          <h2>Winter Collection</h2>
+          <p>Comfortable layers and elegant winter essentials.</p>
+          <strong>SHOP WINTER <ArrowRight size={16} /></strong>
+        </button>
+      </section>
+
+      {/* CATEGORY FILTERS */}
+
+      <section className="shop-category-section">
+        <div className="shop-category-heading">
+          <div>
+            <p className="home-eyebrow">EXPLORE BY CATEGORY</p>
+            <h2>{season === 'All' ? 'All Categories' : `${season} Categories`}</h2>
+          </div>
+
+          <button
+            className="category-reset"
+            onClick={() => updateFilters('All', 'All', false, false)}
+          >
+            View All <ArrowRight size={15} />
+          </button>
         </div>
 
-        <div className="hmi-shop-category-list">
+        <div className="shop-category-list">
+          <button
+            className={category === 'All' ? 'active' : ''}
+            onClick={() => updateFilters(season, 'All', newArrival, saleOnly)}
+          >
+            All Collections
+          </button>
+
           {categories.map((item) => (
             <button
               key={item}
-              className={
-                category === item
-                  ? 'hmi-shop-category active'
-                  : 'hmi-shop-category'
-              }
-              onClick={() => setCategory(item)}
+              className={category === item ? 'active' : ''}
+              onClick={() => updateFilters(season, item, newArrival, saleOnly)}
             >
               {item}
             </button>
@@ -218,190 +430,130 @@ function Shop() {
         </div>
       </section>
 
-      {/* COLLECTION */}
-      <section className="hmi-shop-collection" id="hmi-collection">
+      {/* PRODUCTS */}
 
-        <div className="hmi-shop-toolbar">
+      <section className="shop-products-section">
+        <div className="shop-products-heading">
           <div>
-            <span className="hmi-shop-small-label">
-              OUR FASHION EDIT
-            </span>
-
-            <h2>Shop All Collection</h2>
-
-            <p>
-              Showing {filteredProducts.length} beautiful styles
-            </p>
+            <p className="home-eyebrow">HIMALAYAN MONAL EDIT</p>
+            <h2>
+              {saleOnly
+                ? 'Sale & Offers'
+                : newArrival
+                  ? 'New Arrivals'
+                  : category !== 'All'
+                    ? category
+                    : season !== 'All'
+                      ? `${season} Collection`
+                      : 'All Collections'}
+            </h2>
+            <p>{filteredProducts.length} beautiful styles to explore</p>
           </div>
 
-          <div className="hmi-shop-toolbar-actions">
-
-            <div className="hmi-shop-search">
-              <Search size={18} />
-
+          <div className="shop-toolbar">
+            <label className="shop-search">
+              <Search size={17} />
               <input
-                type="search"
+                type="text"
                 placeholder="Search fashion..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                aria-label="Search products"
               />
-            </div>
+            </label>
 
-            <button
-              className="hmi-filter-toggle"
-              onClick={() => setShowFilters(!showFilters)}
-            >
-              <SlidersHorizontal size={17} />
-              Filters
-            </button>
-
-            <div className="hmi-shop-sort">
-              <label htmlFor="hmi-sort">Sort:</label>
-
-              <select
-                id="hmi-sort"
-                value={sort}
-                onChange={(e) => setSort(e.target.value)}
-              >
+            <label className="shop-sort">
+              <SlidersHorizontal size={16} />
+              <select value={sort} onChange={(e) => setSort(e.target.value)}>
                 <option value="featured">Featured</option>
-                <option value="newest">Newest</option>
                 <option value="price-low">Price: Low to High</option>
                 <option value="price-high">Price: High to Low</option>
+                <option value="name">Name: A to Z</option>
               </select>
-            </div>
+            </label>
           </div>
         </div>
 
-        {/* FILTER PANEL */}
-        {showFilters && (
-          <div className="hmi-shop-filter-panel">
+        <div className="shop-feature-filters">
+          <button
+            className={newArrival ? 'active' : ''}
+            onClick={() => updateFilters(season, category, !newArrival, saleOnly)}
+          >
+            <Sparkles size={15} /> New Arrivals
+          </button>
 
-            <div className="hmi-filter-field">
-              <label htmlFor="hmi-season">Season</label>
+          <button
+            className={saleOnly ? 'active' : ''}
+            onClick={() => updateFilters(season, category, newArrival, !saleOnly)}
+          >
+            Sale & Offers
+          </button>
 
-              <select
-                id="hmi-season"
-                value={season}
-                onChange={(e) => setSeason(e.target.value)}
-              >
-                <option value="All Seasons">All Seasons</option>
-                <option value="Summer">Summer</option>
-                <option value="Winter">Winter</option>
-              </select>
-            </div>
-
-            <div className="hmi-filter-field">
-              <label htmlFor="hmi-price">Maximum Price (NPR)</label>
-
-              <select
-                id="hmi-price"
-                value={maxPrice}
-                onChange={(e) => setMaxPrice(e.target.value)}
-              >
-                <option value="10000">All Prices</option>
-                <option value="2500">Up to Rs. 2,500</option>
-                <option value="3500">Up to Rs. 3,500</option>
-                <option value="5000">Up to Rs. 5,000</option>
-              </select>
-            </div>
-
-            <button
-              className="hmi-reset-filters"
-              onClick={resetFilters}
-            >
-              Clear Filters
+          {(season !== 'All' || category !== 'All' || newArrival || saleOnly || search) && (
+            <button className="clear-shop-filters" onClick={clearFilters}>
+              <X size={15} /> Clear Filters
             </button>
-          </div>
-        )}
+          )}
+        </div>
 
-        {/* PRODUCT GRID */}
         {filteredProducts.length > 0 ? (
-          <div className="hmi-shop-product-grid">
+          <div className="shop-product-grid">
             {filteredProducts.map((product) => (
-              <article
-                className="hmi-shop-product-card"
+              <Link
+                to={`/product/${product.id}`}
+                className="shop-product-card"
                 key={product.id}
               >
-                <Link
-                  to={`/product/${product.id}`}
-                  className="hmi-shop-product-link"
-                >
-                  <div className="hmi-shop-product-image">
-                    <img
-                      src={product.image}
-                      alt={product.name}
-                      loading="lazy"
-                    />
+                <div className="shop-product-image">
+                  <img src={product.image} alt={product.name} />
 
-                    {product.tag && (
-                      <span className="hmi-shop-product-tag">
-                        {product.tag}
-                      </span>
+                  {product.newArrival && (
+                    <span className="product-new-label">NEW</span>
+                  )}
+
+                  {product.sale && (
+                    <span className="product-sale-label">SALE</span>
+                  )}
+
+                  <span className="product-quick-view">
+                    VIEW PRODUCT <ArrowRight size={14} />
+                  </span>
+                </div>
+
+                <div className="shop-product-info">
+                  <p>{product.season} / {product.category}</p>
+                  <h3>{product.name}</h3>
+
+                  <div className="shop-product-price">
+                    <strong>Rs. {product.price.toLocaleString()}</strong>
+                    {product.sale && (
+                      <del>Rs. {product.oldPrice.toLocaleString()}</del>
                     )}
-
-                    <span className="hmi-product-view">
-                      VIEW PRODUCT
-                      <ArrowRight size={15} />
-                    </span>
                   </div>
-
-                  <div className="hmi-shop-product-info">
-                    <span className="hmi-product-category">
-                      {product.category} · {product.season}
-                    </span>
-
-                    <h3>{product.name}</h3>
-
-                    <div className="hmi-product-price">
-                      <span>
-                        Rs. {product.price.toLocaleString('en-IN')}
-                      </span>
-
-                      {product.oldPrice && (
-                        <del>
-                          Rs. {product.oldPrice.toLocaleString('en-IN')}
-                        </del>
-                      )}
-                    </div>
-                  </div>
-                </Link>
-              </article>
+                </div>
+              </Link>
             ))}
           </div>
         ) : (
-          <div className="hmi-shop-empty">
+          <div className="shop-empty-state">
             <h3>No products found</h3>
-            <p>Try another search or change your filters.</p>
-
-            <button onClick={resetFilters}>
-              Clear All Filters
-            </button>
+            <p>Try another category or search for a different style.</p>
+            <button onClick={clearFilters}>View All Collections</button>
           </div>
         )}
       </section>
 
-      {/* BRAND BANNER */}
-      <section className="hmi-shop-brand-banner">
-        <span>HIMALAYAN MONAL INTERNATIONAL</span>
+      {/* SHOP BANNER */}
 
-        <h2>
-          Elegance in Every
-          <br />
-          <em>Season.</em>
-        </h2>
-
+      <section className="shop-brand-banner">
+        <p className="home-eyebrow">HIMALAYAN MONAL INTERNATIONAL</p>
+        <h2>Style That Feels Like You.</h2>
         <p>
-          Beautiful fashion. Comfortable styles.
-          Confidence in every outfit.
+          Fashion, comfort and confidence — beautifully brought together.
         </p>
-
-        <Link to="/about">
-          DISCOVER OUR STORY
-          <ArrowRight size={17} />
+        <Link to="/" className="brand-outline-button">
+          BACK TO HOME <ArrowRight size={16} />
         </Link>
       </section>
-
     </main>
   );
 }
